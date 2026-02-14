@@ -1,0 +1,196 @@
+/* 1. RESET & VARIABLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Localhost genişliğini engelleyen her şeyi kaldır */
+html, body, #root {
+  width: 100% !important;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-color: #FFFFFF;
+  --text-main: #1F2937;
+  --text-gray: #6B7280;
+  --accent: #4731D3;
+  --logo-bg: #EEEBFF;
+  --footer-bg: #F9FAFB;
+  --divider: #E5E7EB;
+  
+}
+
+/* DARK MODE - Sadece Renkleri Değiştiriyoruz, Düzeni Değil */
+.dark-mode {
+  --bg-color: #252128;
+  --text-main: #FFFFFF;
+  --text-gray: #D1D5DB;
+  --accent: #8F88FF;
+  --logo-bg: #4731D3;
+  --footer-bg: #141414;
+  --divider: #3E3E3E;
+  --shadow: 20px 20px 0px #8F88FF;
+}
+
+/* 2. BASE STYLES */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+.app-wrapper {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.app-wrapper.dark-mode {
+  --bg-color: #252128;
+  --text-main: #FFFFFF;
+  --text-gray: #D1D5DB;
+  --accent: #8F88FF;
+  --logo-bg: #4731D3;
+  --footer-bg: #141414;
+  --divider: #3E3E3E;
+  --shadow: 20px 20px 0px #252128;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Genel Resim Konteynırı Ayarı */
+.project-img-container {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden; /* Resim taşmalarını engeller */
+  margin-bottom: 20px;
+  background-color: #f3f4f6; /* Resim yüklenene kadar gri durur */
+}
+
+.project-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Resmi kutuya sığdırır ve kesmez */
+  transition: transform 0.4s ease;
+}
+
+/* --- STİL 1: CLASSIC (Yumuşak Gölge) --- */
+.style-classic .project-img-container {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.style-classic:hover img {
+  transform: scale(1.05); /* Üzerine gelince hafif büyür */
+}
+
+/* --- STİL 2: MODERN (Zoom ve Border Efekti) --- */
+.style-modern .project-img-container {
+  border: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.style-modern:hover .project-img-container {
+  border-color: var(--accent);
+}
+.style-modern:hover img {
+  transform: scale(1.1) rotate(2deg); /* Hafif dönerek büyür */
+}
+
+/* --- STİL 3: ACCENT (Renkli Gölge ve Parlama) --- */
+.style-accent .project-img-container {
+  box-shadow: 0 0 0px var(--accent);
+  transition: box-shadow 0.3s ease;
+}
+.style-accent:hover .project-img-container {
+  box-shadow: 0 10px 20px -5px var(--accent); /* Mor/Akzent renginde gölge yayar */
+}
+.style-accent:hover img {
+  filter: brightness(1.1); /* Hafif parlar */
+}
+
+/* Dark Mode Uyumlu Hover Renkleri */
+.dark-mode .style-classic .project-img-container {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. HEADER & NAV */
+.header { padding-top: 40px; }
+.top-nav { display: flex; justify-content: flex-end; align-items: center; gap: 12px; font-weight: bold; font-size: 13px; }
+
+.mode-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-gray); }
+.toggle-track { width: 45px; height: 22px; background: var(--accent); border-radius: 15px; position: relative; }
+.toggle-thumb { width: 16px; height: 16px; background: #FFE86E; border-radius: 50%; position: absolute; top: 3px; left: 4px; transition: 0.3s; }
+.dark-mode .toggle-thumb { left: 25px; } /* Buton kayması */
+
+.lang-toggle { border: none; background: none; color: var(--accent); font-weight: bold; cursor: pointer; font-size: 13px; }
+
+.main-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; }
+.logo-circle { background: var(--logo-bg); color: #7B61FF; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+.nav-links a { text-decoration: none; color: var(--text-gray); font-weight: 500; margin-left: 40px; }
+.hire-btn-outline { border: 1px solid var(--accent); background: none; color: var(--accent); padding: 10px 25px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+/* 4. HERO SECTION */
+.hero { display: flex; align-items: center; justify-content: space-between; padding: 100px 0; gap: 60px; }
+.hero-content { flex: 1.2; }
+.name-badge { display: flex; align-items: center; gap: 10px; color: var(--accent); font-weight: 500; }
+.line { width: 60px; height: 1px; background: currentColor; }
+.hero-content h1 { font-size: 54px; line-height: 1.1; margin: 24px 0; }
+.hero-p { font-size: 18px; color: var(--text-gray); line-height: 1.6; margin-bottom: 30px; }
+.hero-btns { display: flex; gap: 12px; }
+.btn-filled { background: var(--accent); color: white; border: none; padding: 12px 30px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.btn-outline-icon { background: none; border: 1px solid var(--accent); color: var(--accent); padding: 12px 25px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+.hero-img-box img { width: 420px; border-radius: 20px; box-shadow: var(--shadow); transition: 0.3s; }
+
+/* 5. SECTIONS */
+.section-h2 { font-size: 36px; margin-bottom: 40px; font-weight: bold; }
+.skills-section, .profile-section, .projects-section { padding: 80px 0; }
+
+.skills-grid, .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+.skill-card h3 { color: #4338CA; font-size: 24px; margin-bottom: 15px; }
+.dark-mode .skill-card h3 { color: #B7ABFF; }
+.skill-card p { font-size: 14px; color: var(--text-gray); line-height: 1.5; }
+
+/* 6. PROFILE */
+.profile-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
+.sub-h3 { color: #4338CA; font-size: 24px; margin-bottom: 25px; font-weight: 500; }
+.dark-mode .sub-h3 { color: #B7ABFF; }
+.info-row { display: flex; margin-bottom: 12px; }
+.info-row strong { width: 160px; font-weight: bold; }
+.profile-bio p { color: var(--text-gray); line-height: 1.6; }
+
+/* 7. PROJECTS */
+.project-card h3 { color: #4338CA; margin: 15px 0; font-size: 24px; }
+.dark-mode .project-card h3 { color: #B7ABFF; }
+.project-card p { font-size: 14px; color: var(--text-gray); margin-bottom: 15px; height: 65px; overflow: hidden; }
+.project-placeholder { width: 100%; height: 180px; background: #D1D5DB; border-radius: 12px; }
+.tags { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.tags span { border: 1px solid var(--accent); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.project-links a { color: var(--text-main); font-weight: bold; text-decoration: underline; margin-right: 20px; font-size: 14px; }
+
+/* 8. FOOTER */
+.footer-area { background: var(--footer-bg); padding: 100px 0; width: 100%; margin-top: auto; }
+.footer-h2 { font-size: 36px; max-width: 550px; line-height: 1.3; margin-bottom: 40px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+.email-text { color: #AF0C48; text-decoration: none; font-weight: bold; font-size: 20px; }
+.dark-mode .email-text { color: #BAB2FF; }
+.footer-links a { text-decoration: none; font-weight: 500; margin-left: 30px; }
+.link-blog { color: var(--text-main); }
+.link-git { color: #00AB6B; }
+.link-in { color: #0077B5; }
+
+.divider { border: none; border-top: 1px solid var(--divider); margin: 20px 0; }
+

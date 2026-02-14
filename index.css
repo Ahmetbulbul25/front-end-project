@@ -1,0 +1,16 @@
+/* index.css */
+.dark {
+  --bg-main: #252128;
+  --text-main: #AEBCCF;
+  --text-secondary: #FFFFFF;
+  --accent: #4731D3;
+}
+
+body {
+  transition: background-color 0.3s ease;
+}
+
+.dark body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
